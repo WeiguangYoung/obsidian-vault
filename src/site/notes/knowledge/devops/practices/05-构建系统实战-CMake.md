@@ -9,10 +9,10 @@
 > 每个结论背后都有具体证据：某次提交、某段注释、某个被误提交进仓库的构建产物。
 > 覆盖：裸机交叉编译、ROS 2 sysroot 交叉、ESP-IDF 组件化、可复用库的导出消费。
 >
-> 配套语法地基见 [[knowledge/embedded/01-编译链接装载与库\|编译、链接、装载与库]]；
+> 配套语法地基见 [[knowledge/embedded/basics/02-编译链接装载与库\|编译、链接、装载与库]]；
 > 逐例语法讲解见 [[knowledge/embedded/cmake-examples/index\|cmake-examples 逐例精读]]。
 
-返回 [[首页\|🏠 首页]] · 相关：[[knowledge/embedded/01-编译链接装载与库\|编译、链接、装载与库]] · [[knowledge/devops/practices/06-构建系统实战-Bazel\|Bazel 构建改造实战]]
+返回 [[首页\|🏠 首页]] · 相关：[[knowledge/embedded/basics/02-编译链接装载与库\|编译、链接、装载与库]] · [[knowledge/devops/practices/06-构建系统实战-Bazel\|Bazel 构建改造实战]]
 
 ---
 
@@ -1191,10 +1191,10 @@ set(CMAKE_EXE_LINKER_FLAGS_INIT
 
 ## 📂 关联文件
 
-- [[knowledge/embedded/01-编译链接装载与库\|编译、链接、装载与库]] — 编译器、链接器、装载、库的底层原理
+- [[knowledge/embedded/basics/02-编译链接装载与库\|编译、链接、装载与库]] — 编译器、链接器、装载、库的底层原理
 - [[knowledge/devops/practices/06-构建系统实战-Bazel\|Bazel 构建改造实战]] — 同一工程迁到 Bazel 的对照实验
 - [[knowledge/embedded/cmake-examples/index\|📘 cmake-examples 逐例精读]] — 逐例语法讲解
-- [[knowledge/embedded/02-裸机编程指南\|裸机编程指南]] — 手写 Makefile + 链接脚本的端到端实践
+- [[knowledge/embedded/basics/01-裸机编程指南\|裸机编程指南]] — 手写 Makefile + 链接脚本的端到端实践
 
 ---
 
