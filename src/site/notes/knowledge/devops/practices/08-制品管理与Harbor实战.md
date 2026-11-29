@@ -72,7 +72,7 @@
 
 | 场景 | 工具 | 延伸阅读 |
 |:----|:----|:----|
-| C/C++ 通用 | CMake、Make、Ninja、**Bazel**、Gradle（Android） | [[knowledge/embedded/basics/02-编译链接装载与库\|编译、链接、装载与库]] |
+| C/C++ 通用 | CMake、Make、Ninja、**Bazel**、Gradle（Android） | [[knowledge/embedded/basics/06-CMake实战教程\|CMake 实战教程]] |
 | 嵌入式交叉编译 | GCC ARM、IAR、Keil、AUTOSAR 工具链 | [[knowledge/devops/industry/01-汽车行业专题\|汽车专题（AUTOSAR 构建）]] |
 | 机器人 | colcon（ROS2）、catkin | [[knowledge/devops/industry/02-机器人行业专题\|机器人专题（ROS2 集成构建）]] |
 | 模型驱动 | MATLAB/Simulink 代码生成 | `industry/` （Simulink/MBD 内容待补） |
