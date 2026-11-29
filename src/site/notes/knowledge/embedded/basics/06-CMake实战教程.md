@@ -1,17 +1,15 @@
 ---
-{"dg-publish":true,"permalink":"/knowledge/embedded/basics/06-CMake实战教程/","title":"CMake 实战教程（嵌入式视角）","tags":["CMake","构建系统","嵌入式","交叉编译","静态分析","单元测试","依赖管理","教程"],"dg-note-properties":{"title":"CMake 实战教程（嵌入式视角）","date":"2026-11-29","tags":["CMake","构建系统","嵌入式","交叉编译","静态分析","单元测试","依赖管理","教程"]}}
+{"dg-publish":true,"permalink":"/knowledge/embedded/basics/06-CMake实战教程/","title":"CMake 实战教程","tags":["CMake","构建系统","嵌入式","交叉编译","静态分析","单元测试","依赖管理","教程"],"dg-note-properties":{"title":"CMake 实战教程","date":"2026-11-29","tags":["CMake","构建系统","嵌入式","交叉编译","静态分析","单元测试","依赖管理","教程"]}}
 ---
 
 
-# 🛠 CMake 实战教程（嵌入式视角）
+# 🛠 CMake 实战教程
 
-> 原 `cmake-examples` 七章 3061 行，按**嵌入式岗位日常**压缩到核心可用的部分。
-> 删掉的是「用时再查」型内容（CPack 变量清单、Conan 全流程、Boost 测试框架细节），
-> 留下的是每天都要碰的：**target 模型、作用域、多目录组织、交叉编译、CI 门禁、主机侧单测**。
+> 嵌入式工程每天要碰的部分：**target 模型、作用域、多目录组织、交叉编译、静态分析、主机侧单测、产物转换、依赖管理**。
 
 返回 [[knowledge/embedded/basics/index\|🧱 基础与工具链导航]]
 
-> 交叉编译细节、ROS 2 / colcon 见 [[knowledge/embedded/robotics/06-多架构交叉编译\|多架构交叉编译]] 与 [[knowledge/embedded/robotics/03-colcon构建体系\|colcon 构建体系]]，本篇不重复。
+> ROS 2 / colcon 见 [[knowledge/embedded/robotics/06-多架构交叉编译\|多架构交叉编译]] 与 [[knowledge/embedded/robotics/03-colcon构建体系\|colcon 构建体系]]。
 
 ---
 

@@ -585,6 +585,6 @@ trigger-downstream:
 ## 相关文档
 
 - [[knowledge/devops/jenkins/index\|🧩 Jenkins]] — 另一套 CI 平台（功能模块详解）
-- [[knowledge/devops/argocd/index\|🚢 ArgoCD]] — GitOps 持续部署
+- [[knowledge/devops/ArgoCD-GitOps部署\|🚢 ArgoCD]] — GitOps 持续部署
 - `knowledge/devops/practices/03-CI工程化实战.md` — GitLab CI 实战与双平台对比
 - `knowledge/devops/practices/01-Jenkins部署与迁移实战.md` — Jenkins 部署实操

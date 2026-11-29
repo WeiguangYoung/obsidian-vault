@@ -537,7 +537,7 @@ CI（Jenkins / GitLab CI）                  CD（ArgoCD）
 
 ## 相关文档
 
-- [[knowledge/devops/gitlab/index\|🦊 GitLab CI/CD]] — CI 侧构建与推送
+- [[knowledge/devops/GitLab-CI-CD\|🦊 GitLab CI/CD]] — CI 侧构建与推送
 - [[knowledge/devops/jenkins/index\|🧩 Jenkins]] — 另一套 CI 平台
 - [[knowledge/devops/kubernetes/index\|☸️ Kubernetes]] — K8s 基础
 - `knowledge/devops/practices/03-CI工程化实战.md` — CI 工程化实战

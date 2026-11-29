@@ -10,15 +10,15 @@
 > 覆盖：裸机交叉编译、ROS 2 sysroot 交叉、ESP-IDF 组件化、可复用库的导出消费。
 >
 > 配套语法地基见 [[knowledge/embedded/basics/02-编译链接装载与库\|编译、链接、装载与库]]；
-> 逐例语法讲解见 [[knowledge/embedded/basics/06-CMake实战教程\|cmake-examples 逐例精读]]。
+> 逐例语法讲解见 [[knowledge/embedded/basics/06-CMake实战教程\|CMake 实战教程]]。
 
 返回 [[首页\|🏠 首页]] · 相关：[[knowledge/embedded/basics/02-编译链接装载与库\|编译、链接、装载与库]] · [[knowledge/devops/practices/06-Bazel构建改造实战\|Bazel 构建改造实战]]
 
 ---
 
-## 📋 cmake-examples 知识点 × 本篇覆盖情况
+## 📋 CMake 知识点 × 本篇覆盖情况
 
-以 [[knowledge/embedded/basics/06-CMake实战教程\|cmake-examples]]（2021 年外部教程，7 章 / 27 个示例）为知识地图，逐个知识点标出本篇是否覆盖：
+以 [[knowledge/embedded/basics/06-CMake实战教程\|CMake 实战教程]]（2021 年外部教程，7 章 / 27 个示例）为知识地图，逐个知识点标出本篇是否覆盖：
 
 **图例**：✅ 已覆盖（且比 examples 更贴近真实工程） · ⚠️ 部分覆盖 · ➖ 未覆盖（去 examples 看）
 
@@ -91,7 +91,7 @@
 | `FetchContent` | ➖ | — |
 | Conan | ➖ | — |
 
-### 🆕 本篇独有（cmake-examples 完全没有）
+### 🆕 本篇独有（原教程完全没有）
 
 | 知识点 | 为什么 examples 没有 | 本篇位置 |
 |:--|:--|:--|
@@ -1193,7 +1193,7 @@ set(CMAKE_EXE_LINKER_FLAGS_INIT
 
 - [[knowledge/embedded/basics/02-编译链接装载与库\|编译、链接、装载与库]] — 编译器、链接器、装载、库的底层原理
 - [[knowledge/devops/practices/06-Bazel构建改造实战\|Bazel 构建改造实战]] — 同一工程迁到 Bazel 的对照实验
-- [[knowledge/embedded/basics/06-CMake实战教程\|📘 cmake-examples 逐例精读]] — 逐例语法讲解
+- [[knowledge/embedded/basics/06-CMake实战教程\|📘 CMake 实战教程 逐例精读]] — 逐例语法讲解
 - [[knowledge/embedded/basics/01-裸机编程指南\|裸机编程指南]] — 手写 Makefile + 链接脚本的端到端实践
 
 ---

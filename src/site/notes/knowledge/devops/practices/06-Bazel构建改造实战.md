@@ -483,6 +483,6 @@ SYSINCLUDE_COPTS = [
 
 ### 相关文档
 
-- [[knowledge/embedded/basics/06-CMake实战教程\|📘 cmake-examples 逐例精读]] — CMake 语法地基：目标模型、作用域、find_package、CTest、CPack
+- [[knowledge/embedded/basics/06-CMake实战教程\|📘 CMake 实战教程]] — CMake 语法地基：目标模型、作用域、find_package、CTest、CPack
 - `05-CI工程化实战.md` 第二部分 — 同一工程的 CI 流水线改造
 - `02-Jenkins流水线实战.md` — Make/CMake 路线的构建与排障
