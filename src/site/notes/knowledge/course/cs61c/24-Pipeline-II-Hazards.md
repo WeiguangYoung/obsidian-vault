@@ -592,4 +592,4 @@ if (MEM/WB.RegWEn && MEM/WB.rd == ID/EX.rs1)  → A 选 MEM/WB
 
 - 课程导航：[[knowledge/course/cs61c/index\|CS61C 目录导航]]
 - 上一讲：[[knowledge/course/cs61c/23-Pipeline-I\|L23 Pipeline I · 5-Stage Pipeline]]
-- 下一讲：[[knowledge/course/cs61c/25-Pipeline-III-Hazards\|L25 Pipeline III · Hazards, continued]]
+- 下一讲：[[knowledge/course/cs61c/25-Pipeline-III-Hazards-Continued\|L25 Pipeline III · Hazards, continued]]

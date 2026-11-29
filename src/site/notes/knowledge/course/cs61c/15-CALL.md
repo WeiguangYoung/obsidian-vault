@@ -702,7 +702,7 @@ for (int i = 0; ...) { ... }  // 同一个函数
 
 - 课程导航：[[knowledge/course/index\|课程 目录导航]]
 - 上一讲：[[knowledge/course/cs61c/14-RISC-V-Instruction-Formats-II\|L14 RISC-V Instruction Formats II]]
-- 下一讲：[[knowledge/course/cs61c/16-SDS-Intro\|L16 SDS I Intro to SDS]]
+- 下一讲：[[knowledge/course/cs61c/16-SDS-I-Intro\|L16 SDS I Intro to SDS]]
 
 > 🎉 **至此，RISC-V 软件层全部完成（L09-L15）。**
 > **下一步进入硬件：数字电路（L16-L19）→ 处理器（L20-L25）→ 缓存（L26-L29）。**

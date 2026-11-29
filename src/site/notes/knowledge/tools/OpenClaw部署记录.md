@@ -513,7 +513,7 @@ echo "$PW" | sudo -S /tmp/x.sh
 **正确做法**：直接读远端
 
 ```bash
-rclone cat "cos:openclaw-1300723851/obsidian/notes/1-工作/00-凭证管理.md"
+rclone cat "cos:<bucket>/<vault路径>/<目标文件>.md"
 ```
 
 或用 `rclone lsjson` 看真实 `ModTime`。

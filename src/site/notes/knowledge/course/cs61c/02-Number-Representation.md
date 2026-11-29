@@ -633,4 +633,4 @@ L02 表面在讲「进制转换」，实际是在演示 **Great Idea #1：Abstra
 
 - 课程导航：[[knowledge/course/index\|课程 目录导航]]
 - 上一讲：[[knowledge/course/cs61c/01-Course-Introduction\|L01 Course Introduction]]
-- 下一讲：[[knowledge/course/cs61c/03-C-Basics\|L03 C Basics]]
+- 下一讲：[[knowledge/course/cs61c/03-Introduction-to-C\|L03 C Basics]]

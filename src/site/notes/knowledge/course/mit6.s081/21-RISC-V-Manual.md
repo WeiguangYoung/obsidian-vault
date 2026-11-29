@@ -2762,26 +2762,26 @@ These instructions use the CI format.
 
 C.LWSP loads a 32-bit value from memory into register rd. It computes an effective address
 by adding the zero-extended offset, scaled by 4, to the stack pointer, x2. It expands to lw rd,
-offset[7:2](x2).
+`offset[7:2](x2)`.
 
 C.LDSP is an RV64C/RV128C-only instruction that loads a 64-bit value from memory into register
 rd. It computes its effective address by adding the zero-extended offset, scaled by 8, to the stack
-pointer, x2. It expands to ld rd, offset[8:3](x2).
+pointer, x2. It expands to ld rd, `offset[8:3](x2)`.
 
 C.LQSP is an RV128C-only instruction that loads a 128-bit value from memory into register rd. It
 computes its effective address by adding the zero-extended offset, scaled by 16, to the stack pointer,
-x2. It expands to lq rd, offset[9:4](x2).
+x2. It expands to lq rd, `offset[9:4](x2)`.
 
 <!-- p.84 -->
 
 C.FLWSP is an RV32FC-only instruction that loads a single-precision floating-point value from
 memory into floating-point register rd. It computes its effective address by adding the zero-extended
-offset, scaled by 4, to the stack pointer, x2. It expands to flw rd, offset[7:2](x2).
+offset, scaled by 4, to the stack pointer, x2. It expands to flw rd, `offset[7:2](x2)`.
 
 C.FLDSP is an RV32DC/RV64DC-only instruction that loads a double-precision floating-point
 value from memory into floating-point register rd. It computes its effective address by adding
 the zero-extended offset, scaled by 8, to the stack pointer, x2. It expands to fld rd,
-offset[8:3](x2).
+`offset[8:3](x2)`.
 
 ```text
       15              13 12                                7 6                            2 1         0
@@ -2798,22 +2798,22 @@ These instructions use the CSS format.
 
 C.SWSP stores a 32-bit value in register rs2 to memory. It computes an effective address by
 adding the zero-extended offset, scaled by 4, to the stack pointer, x2. It expands to sw rs2,
-offset[7:2](x2).
+`offset[7:2](x2)`.
 
 C.SDSP is an RV64C/RV128C-only instruction that stores a 64-bit value in register rs2 to memory.
 It computes an effective address by adding the zero-extended offset, scaled by 8, to the stack pointer,
-x2. It expands to sd rs2, offset[8:3](x2).
+x2. It expands to sd rs2, `offset[8:3](x2)`.
 
 C.SQSP is an RV128C-only instruction that stores a 128-bit value in register rs2 to memory. It
 computes an effective address by adding the zero-extended offset, scaled by 16, to the stack pointer,
-x2. It expands to sq rs2, offset[9:4](x2).
+x2. It expands to sq rs2, `offset[9:4](x2)`.
 
 C.FSWSP is an RV32FC-only instruction that stores a single-precision floating-point value in
 floating-point register rs2 to memory. It computes an effective address by adding the zero-extended
-offset, scaled by 4, to the stack pointer, x2. It expands to fsw rs2, offset[7:2](x2).
+offset, scaled by 4, to the stack pointer, x2. It expands to fsw rs2, `offset[7:2](x2)`.
 
 C.FSDSP is an RV32DC/RV64DC-only instruction that stores a double-precision floating-point
-value in floating-point register rs2 to memory. It computes an effective address by adding the zeroextended offset, scaled by 8, to the stack pointer, x2. It expands to fsd rs2, offset[8:3](x2).
+value in floating-point register rs2 to memory. It computes an effective address by adding the zeroextended offset, scaled by 8, to the stack pointer, x2. It expands to fsd rs2, `offset[8:3](x2)`.
 
       Register save/restore code at function entry/exit represents a significant portion of static code
       size. The stack-pointer-based compressed loads and stores in RVC are effective at reducing the
@@ -2849,25 +2849,25 @@ These instructions use the CL format.
 
 C.LW loads a 32-bit value from memory into register rd0 . It computes an effective address by adding
 the zero-extended offset, scaled by 4, to the base address in register rs10 . It expands to lw rd0 ,
-offset[6:2](rs10 ).
+`offset[6:2](rs10 )`.
 
 C.LD is an RV64C/RV128C-only instruction that loads a 64-bit value from memory into register
 rd0 . It computes an effective address by adding the zero-extended offset, scaled by 8, to the base
-address in register rs10 . It expands to ld rd0 , offset[7:3](rs10 ).
+address in register rs10 . It expands to ld rd0 , `offset[7:3](rs10 )`.
 
 C.LQ is an RV128C-only instruction that loads a 128-bit value from memory into register rd0 . It
 computes an effective address by adding the zero-extended offset, scaled by 16, to the base address
-in register rs10 . It expands to lq rd0 , offset[8:4](rs10 ).
+in register rs10 . It expands to lq rd0 , `offset[8:4](rs10 )`.
 
 C.FLW is an RV32FC-only instruction that loads a single-precision floating-point value from memory into floating-point register rd0 . It computes an effective address by adding the zero-extended
-offset, scaled by 4, to the base address in register rs10 . It expands to flw rd0 , offset[6:2](rs10 ).
+offset, scaled by 4, to the base address in register rs10 . It expands to flw rd0 , `offset[6:2](rs10 )`.
 
 <!-- p.86 -->
 
 C.FLD is an RV32DC/RV64DC-only instruction that loads a double-precision floating-point value
 from memory into floating-point register rd0 . It computes an effective address by adding the
 zero-extended offset, scaled by 8, to the base address in register rs10 . It expands to fld rd0 ,
-offset[7:3](rs10 ).
+`offset[7:3](rs10 )`.
 
 ```text
        15            13 12               10 9          7 6        5 4              2 1        0
@@ -2884,22 +2884,22 @@ These instructions use the CS format.
 
 C.SW stores a 32-bit value in register rs20 to memory. It computes an effective address by adding
 the zero-extended offset, scaled by 4, to the base address in register rs10 . It expands to sw rs20 ,
-offset[6:2](rs10 ).
+`offset[6:2](rs10 )`.
 
 C.SD is an RV64C/RV128C-only instruction that stores a 64-bit value in register rs20 to memory.
 It computes an effective address by adding the zero-extended offset, scaled by 8, to the base address
-in register rs10 . It expands to sd rs20 , offset[7:3](rs10 ).
+in register rs10 . It expands to sd rs20 , `offset[7:3](rs10 )`.
 
 C.SQ is an RV128C-only instruction that stores a 128-bit value in register rs20 to memory. It
 computes an effective address by adding the zero-extended offset, scaled by 16, to the base address
-in register rs10 . It expands to sq rs20 , offset[8:4](rs10 ).
+in register rs10 . It expands to sq rs20 , `offset[8:4](rs10 )`.
 
 C.FSW is an RV32FC-only instruction that stores a single-precision floating-point value in floatingpoint register rs20 to memory. It computes an effective address by adding the zero-extended offset,
-scaled by 4, to the base address in register rs10 . It expands to fsw rs20 , offset[6:2](rs10 ).
+scaled by 4, to the base address in register rs10 . It expands to fsw rs20 , `offset[6:2](rs10 )`.
 
 C.FSD is an RV32DC/RV64DC-only instruction that stores a double-precision floating-point value
 in floating-point register rs20 to memory. It computes an effective address by adding the zeroextended offset, scaled by 8, to the base address in register rs10 . It expands to fsd rs20 ,
-offset[7:3](rs10 ).
+`offset[7:3](rs10 )`.
 
 #### 12.4 Control Transfer Instructions
 
@@ -4106,16 +4106,16 @@ Tables 20.2 and 20.3 contain a listing of standard RISC-V pseudoinstructions.
                                addi rd, rd, symbol[11:0]
                                auipc rd, symbol[31:12]
  l{b|h|w|d} rd, symbol                                           Load global
-                               l{b|h|w|d} rd, symbol[11:0](rd)
+                               l{b|h|w|d} rd, `symbol[11:0](rd)`
                                auipc rt, symbol[31:12]
  s{b|h|w|d} rd, symbol, rt                                       Store global
-                               s{b|h|w|d} rd, symbol[11:0](rt)
+                               s{b|h|w|d} rd, `symbol[11:0](rt)`
                                auipc rt, symbol[31:12]
  fl{w|d} rd, symbol, rt                                          Floating-point load global
-                               fl{w|d} rd, symbol[11:0](rt)
+                               fl{w|d} rd, `symbol[11:0](rt)`
                                auipc rt, symbol[31:12]
  fs{w|d} rd, symbol, rt                                          Floating-point store global
-                               fs{w|d} rd, symbol[11:0](rt)
+                               fs{w|d} rd, `symbol[11:0](rt)`
  nop                           addi x0, x0, 0                    No operation
  li rd, immediate              Myriad sequences                  Load immediate
  mv rd, rs                     addi rd, rs, 0                    Copy register
