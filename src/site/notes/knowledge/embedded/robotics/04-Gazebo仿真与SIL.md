@@ -3,7 +3,7 @@
 ---
 
 
-# # 🎮 ROS 2 阶段三实战：Gazebo 仿真与 SIL 闭环
+# 🎮 ROS 2 阶段 04 实战：Gazebo 仿真与 SIL 闭环
 
 ## 摘要
 
@@ -16,6 +16,8 @@
 **最大的坑**：headless 环境下 `Sensors` 系统插件会导致整个 Gazebo 服务端卡死 —— 这个问题会浪费几个小时，第 6 章有完整的定位过程。
 
 > ⚠️ **重要后续**：本文 §6 当时把根因归为「headless 不需要渲染」，结论是禁用传感器。**2026-11-08 装完 NVIDIA 驱动后证明这个判断不完整** —— 真正原因是机器缺 GPU 驱动，`ogre2` 拿不到渲染上下文。**有显卡的机器装好驱动后，Sensors 插件完全正常，激光雷达和相机都能跑**（见 [[knowledge/embedded/robotics/01-环境搭建\|环境搭建（含 GPU 附录）]]）。§6 保留作排查方法论，但结论已被修正。
+
+> **路线位置**：主线第 4 阶段。02 完成后即可进入；03 是并行支线，不必等它做完。
 
 ---
 
@@ -419,11 +421,11 @@ max_duration = target / speed * 1.5   # 理论耗时 × 1.5
 
 ## 九、下一步
 
-阶段 3 的核心目标（SIL 闭环）已达成。后续可选深化：
+阶段 04 的核心目标（SIL 闭环）已达成。后续可选深化：
 
 1. **加激光雷达场景测试**（用 `ray` 不用 `gpu_ray`）→ 障碍检测用例
 2. **多场景参数化**（正常/撞障/超时三类用例）
-3. **接入 SLAM + Nav2** → 导航到点的端到端测试（阶段 4）
+3. **接入 SLAM + Nav2** → 导航到点的端到端测试（阶段 06）
 4. **rosbag 自动录制** → 失败现场保全
 
 ---
@@ -432,5 +434,7 @@ max_duration = target / speed * 1.5   # 理论耗时 × 1.5
 
 - [[knowledge/embedded/robotics/01-环境搭建\|01-环境搭建]] — 环境基线（含 headless 基础验证）
 - [[knowledge/embedded/robotics/02-节点通信与TF2\|02-节点通信与TF2]] — 节点与 URDF
-- [[knowledge/embedded/robotics/03-colcon构建体系\|03-colcon构建体系]] — 构建与增量
+- [[knowledge/embedded/robotics/03-colcon构建体系\|03-colcon构建体系]] — 并行支线（构建与增量）
+- [[knowledge/embedded/robotics/05-颜色检测与坐标变换\|05-颜色检测与坐标变换]] — 主线下一站（视觉）
+- [[knowledge/embedded/robotics/06-定位与导航\|06-定位与导航]] — 导航到点的端到端测试
 - [[knowledge/embedded/robotics/00-机器人入门路线\|00-机器人入门路线]] — 路线规划

@@ -6,7 +6,7 @@
 # 🧭 DevOps 知识体系
 
 > 从 Linux 基础到 AIOps 的完整技术地图：**Linux/网络 → 容器编排 → CI/CD → 制品与配置 → 质量与安全 → 可观测性 → AIOps**。
-> 每章给「该学什么 + 核心认知」，落地实操见 [[knowledge/devops/practices/index\|🛠️ 实战演练]]。
+> 每章给「该学什么 + 核心认知」，落地实操见 [[knowledge/devops/practices/index\|🛠️ 实战演练]]；编译构建专题见 [[knowledge/devops/build/index\|🔨 编译构建]]。
 
 返回 [[首页\|🏠 首页]]
 
@@ -23,6 +23,7 @@
 | 五、质量与安全 |
 | 六、可观测性 |
 | 七、AI 赋能 DevOps（AIOps） |
+| 附、编译构建专题（[[knowledge/devops/build/index\|CMake / Bazel / 交叉编译]]） |
 
 > 行业方向（汽车 / 机器人）见 [[knowledge/devops/industry/00-行业对比\|🏭 行业对比]]。
 > 机器人方向实操记录见 [[knowledge/embedded/robotics/index\|🤖 机器人实现]]。

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/knowledge/infra/ai/05-LLM辅助CICD实践/","title":"LLM 辅助 CI/CD 提效：代码检视、扫描与流水线实践","tags":["AI","LLM","CI/CD","DevOps","代码审查","SAST","测试生成","根因分析","DORA"],"dg-note-properties":{"title":"LLM 辅助 CI/CD 提效：代码检视、扫描与流水线实践","date":"2026-11-09","tags":["AI","LLM","CI/CD","DevOps","代码审查","SAST","测试生成","根因分析","DORA"]}}
+{"dg-publish":true,"permalink":"/knowledge/infra/ai/05-LLM辅助CICD实践/","title":"LLM 辅助 CI/CD 提效：代码检视、扫描与流水线实践","tags":["AI","LLM","CI/CD","DevOps","AIOps","RAG","Jenkins","日志诊断","代码审查","SAST","测试生成","根因分析","DORA"],"dg-note-properties":{"title":"LLM 辅助 CI/CD 提效：代码检视、扫描与流水线实践","date":"2026-11-09","tags":["AI","LLM","CI/CD","DevOps","AIOps","RAG","Jenkins","日志诊断","代码审查","SAST","测试生成","根因分析","DORA"]}}
 ---
 
 
@@ -7,6 +7,8 @@
 
 > 业界把 LLM 接进 CI/CD 的三类主战场：**代码检视（review）**、**代码扫描（scan/fix）**、**流水线运维（build/test/rca）**。
 > 一句话主线：**LLM 在 CI/CD 里的价值不在"代替人判对错"，而在"把人的注意力从找问题挪到做决策"——它负责把噪声压成信号，人负责拍板。**
+>
+> 3.3 节并入了一份可跑的 AI Agent 日志诊断 demo：压缩 → 轻量 RAG → LLM，含实测数据和工程坑。
 
 ---
 
@@ -212,6 +214,206 @@ Harness Test Intelligence 的做法：分析代码变更集 → 只运行受影�
 | GitLab Duo RCA | 分析失败 Job 日志，判断根因并给修复建议 |
 | Harness AIDA | Pipeline Error Analyzer，多模型（Claude / GPT） |
 | Datadog Bits AI | 自然语言查询可观测性数据，触发修复工作流 |
+
+> 下面是把它落成可运行实现的一条最小路径：**本地压缩 → 轻量检索 → LLM 诊断**。不追求通用 Agent 框架，先把一个真实失败日志的闭环跑通。
+
+#### 3.3.1 问题：3056 行日志，真因只有 3 行
+
+一次 Halo 项目失败构建的控制台日志：**365,618 字节 / 3,056 行**，真正的失败信息只有最后几行：
+
+```
+Step 1/17 : FROM eclipse-temurin:21-jre AS builder
+Get "https://registry-1.docker.io/v2/": net/http: request canceled while waiting for connection
+ERROR: script returned exit code 1
+```
+
+中间几千行是编译 warning、pnpm 装包、单元测试和 `UP-TO-DATE`。问题本质：
+
+- **信噪比极低**：错误藏在几千行噪音里
+- **表象与根因分离**：`exit code 1` 是表象，真因在上面几行
+- **依赖经验**：Docker Hub 被墙、Node 版本不够，踩过才知道
+- **重复劳动**：同一个坑换个项目又踩，知识没沉淀
+
+#### 3.3.2 三段式流水线
+
+```
+Jenkins 失败日志
+    ↓
+① 日志压缩      本地正则粗筛，省 token、去噪声
+    ↓
+② 案例检索(RAG) 从历史故障库召回相似案例
+    ↓
+③ LLM 诊断      结构化输出根因/修复
+    ↓
+根因 + 分析过程 + 修复方案 + 分类 + 相似案例
+```
+
+**为什么先本地压缩**：全量日志直接丢给 LLM 又贵又不准——上下文塞满噪声，模型反而抓不住重点。先压成证据片段，再让模型推理。
+
+#### 3.3.3 日志压缩：错误信号 + 上下文窗口
+
+压缩策略：保留「错误信号」所在行 + 前后 N 行，丢弃环境噪音。
+
+```python
+# 命中即保留（大小写不敏感）
+ERROR_SIGNALS = [
+    r"\bERROR\b", r"\bFATAL\b", r"\bfailed\b",
+    r"\bexception\b", r"\bcaused by\b", r"\bwhat went wrong\b",
+    r"\bBUILD FAILED\b", r"\bExecution failed for task\b",
+    r"error:", r"exit code [1-9]", r"script returned exit code",
+    r"\bTimeout\b", r"\bCould not (resolve|GET|download)\b",
+]
+
+# 命中即丢弃（噪音）
+NOISE_SIGNALS = [
+    r"^\s*\d+%\s",                                  # 进度条
+    r"^\s*[a-f0-9]{12}:\s+(Pulling|Downloading)",   # 拉镜像层
+    r"^\s*>\s+Task .*(UP-TO-DATE|SKIPPED)",         # Gradle 跳过
+    r"^\s*(at |\s+at )[a-z]+\.[a-z]",               # 堆栈帧
+]
+```
+
+**实测效果**：`3,056 行 → 154 行`，压掉约 **95%**，单次诊断成本约 **¥0.02**。
+
+工程要点：
+
+- 错误行前后各留 **3 行**上下文，真因常在上文
+- 没命中任何信号时退化为「取尾部 N 行」，错误通常在末尾
+- 噪音正则要保守，**误杀关键行比多留噪音更危险**；别把 `WARN` 一刀切
+
+#### 3.3.4 轻量 RAG：为什么这里没用向量库
+
+向量检索是 RAG 的标准做法，但这个场景刻意没用：
+
+| 考量 | 说明 |
+|:--|:--|
+| **没有现成 embedding** | DeepSeek 官方不提供 embedding 接口；本地起 BGE 又太重 |
+| **症状词是字面的** | 报错原文是 `registry-1.docker.io`、`Promise.withResolvers is not a function` 这类字符串，关键词/正则本来就准 |
+| **案例库不大** | 几十上百条案例，暴力打分毫秒级，不需要 ANN 索引 |
+
+打分规则简单但有效：
+
+```
+symptoms 关键词命中   → +1.0 / 个
+patterns 正则命中     → +2.5 / 个   （正则更精确，权重更高）
+总分 ≥ 1.0 才进候选，取 Top-K(3)
+```
+
+案例库用 YAML 维护：
+
+```yaml
+- id: docker-hub-timeout
+  title: Docker Hub 被墙，FROM 拉基础镜像超时
+  tags: [网络问题, 环境问题]
+  symptoms:
+    - "registry-1.docker.io"
+    - "Client.Timeout exceeded"
+  patterns:
+    - 'Get "https://registry-1\.docker\.io/v2/"'
+  root_cause: |
+    Dockerfile 里 FROM <image> 未带 registry 前缀，默认走 Docker Hub。
+    国内构建机不可达，构建在第 1 步就超时。
+  fix: |
+    1) 给 docker daemon 配 registry-mirrors
+    2) 或改 Dockerfile 的 FROM 显式指向国内镜像
+```
+
+**什么时候该上向量库**：案例涨到几千条，或症状描述变成「非字面」的业务语义时，再换 embedding + Milvus/Chroma。先简单后复杂。
+
+#### 3.3.5 Prompt：要求区分表象与根因
+
+System Prompt 的核心约束：
+
+```
+诊断时请遵循：
+1. 先定位真正的失败点，不要被前面的 warning/噪音带偏
+2. 区分表象与根因：例如 "exit code 1" 是表象，真因在上面几行
+3. 结合常见坑：网络（墙/DNS/超时）、版本不匹配、权限、依赖缺失、配置错误
+4. 给出可执行的修复步骤，命令要具体
+
+输出严格使用下面的 Markdown 结构：
+## 🔍 根因
+## 📋 分析过程
+## 🔧 修复方案
+## 🏷️ 分类
+## 📎 相似案例
+```
+
+强约束输出结构，结果才可解析、可比较、可接入自动化（比如按「分类」路由给不同值班人）。
+
+RAG 召回的案例作为参考块注入 User 消息，并明确告知：
+
+```
+【历史相似案例（供参考，勿照抄：先确认本次日志是否真与之匹配）】
+```
+
+「勿照抄」很关键——防止模型把旧案例的结论硬套到本次日志上。
+
+#### 3.3.6 Demo 与实测
+
+项目结构（`aiops-log-doctor`）：
+
+```
+doctor/
+├── extractor.py   # 日志压缩
+├── jenkins.py     # Jenkins API 客户端
+├── rag.py         # 轻量 RAG 案例检索
+├── prompt.py      # Prompt 模板
+└── llm.py         # DeepSeek API 客户端
+cases/knowledge.yaml  # 历史故障案例库
+main.py               # CLI 入口
+```
+
+依赖只有 `requests` + `pyyaml`。用法：
+
+```bash
+python main.py --check
+python main.py --job halo/main --auto
+python main.py --file build.log --job halo/main
+```
+
+Jenkins 侧要处理两件事：Multibranch 任务路径（`halo/main` → `/job/halo/job/main/`），以及「最近一次失败」不是 `lastBuild`（可能是成功），要遍历构建历史找第一个非 `SUCCESS`。
+
+真实日志实测（4 个案例全部命中）：
+
+| 案例 | 压缩 | RAG Top-1 | 花费 |
+|:--|:--|:--|:--|
+| Docker Hub 被墙 | 35→20 行 | ✅ docker-hub-timeout (9.0) | ¥0.019 |
+| Node 版本不兼容 | 23→16 行 | ✅ node-version-too-old (7.5) | ¥0.029 |
+| Gradle 分发超时 | 26→20 行 | ✅ gradle-dist-timeout (11.0) | ¥0.015 |
+| 全自动（3056 行真日志） | **3056→154 行** | ✅ docker-hub-timeout | ¥0.022 |
+
+值得注意的几点：
+
+- **自主推理关联**：AI 发现日志里 pnpm 下载之间静默了 5 分 17 秒，并结合 commit message 判断「只改了 Gradle 镜像，Docker 源没同步处理」
+- **抵抗误导信息**：日志里有 `@types/node@22.18.0`，AI 明确指出这只是 TypeScript 类型包，不代表 Jenkins 实际运行 Node 22
+- **证据可溯源**：每条结论引用具体日志行，人敢信、能复核
+- **登录 registry ≠ 拉取 registry**：`docker login` 到阿里云 ACR，兜不住没有 registry 前缀的 `FROM` 请求
+
+#### 3.3.7 工程坑与生产化
+
+| 坑 | 现象 | 处理 |
+|:--|:--|:--|
+| YAML 冒号 | `'dict' object has no attribute 'lower'` | 含冒号的症状词必须加引号 |
+| 上下文窗口 | `context=10` 把噪音捞回来 | 默认 3，别贪大 |
+| 噪音正则 | 误杀关键行 | 保守过滤，`WARN` 不一定都是噪音 |
+| Jenkins 401 | 首次集成认证失败 | 先 `curl -u user:token .../api/json` 确认凭证 |
+| 日志格式 | `/log` 是 HTML | 用 `/consoleText` 取纯文本 |
+
+从 demo 到生产还要补：
+
+| 方向 | 说明 |
+|:--|:--|
+| 批量扫描 | 扫所有 job 的失败构建，出趋势报告 |
+| 告警联动 | 构建失败 → 自动诊断 → 推飞书/企微 |
+| 真·向量库 | 案例涨到几千条时换 embedding + Milvus |
+| 反馈闭环 | 人工标记「有用/没用」，回流优化 Prompt 和案例库 |
+| 私有化 | 代码/日志敏感时本地跑 vLLM/Ollama |
+| 多 Agent | 检测/根因/修复分 Agent 协同 |
+
+落地顺序：**单点日志诊断 → 接 Jenkins/告警自动触发 → 案例库 + 反馈闭环 → 私有化 + 多 Agent**。
+
+**这一节的结论**：AIOps ≠ 把日志丢给大模型。先压缩、再检索、后推理；症状词是字面报错时，关键词 + 正则可能比 embedding 更合适。成本不是瓶颈，**案例库和证据可溯源才是**。
 
 ### 3.4 Flaky Test 治理
 

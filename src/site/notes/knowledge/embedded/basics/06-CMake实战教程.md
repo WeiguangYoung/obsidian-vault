@@ -9,7 +9,7 @@
 
 返回 [[knowledge/embedded/basics/index\|🧱 基础与工具链导航]]
 
-> ROS 2 / colcon 见 [[knowledge/embedded/robotics/06-多架构交叉编译\|多架构交叉编译]] 与 [[knowledge/embedded/robotics/03-colcon构建体系\|colcon 构建体系]]。
+> ROS 2 / colcon 见 [[knowledge/devops/build/03-多架构交叉编译实战\|多架构交叉编译]] 与 [[knowledge/embedded/robotics/03-colcon构建体系\|colcon 构建体系]]。
 
 ---
 

@@ -3,13 +3,15 @@
 ---
 
 
-# # 🔧 ROS 2 阶段二实战：colcon 构建体系深挖
+# 🔧 ROS 2 阶段 03 实战：colcon 构建体系（并行支线）
 
 ## 摘要
 
 colcon 是机器人 CI 岗的**分水岭技能**。本文用五个可复现实验把它的行为摸清楚：依赖 DAG 解析、增量构建的传播边界、`--packages-*` 选择器的实际含义、overlay 叠加规则、`--merge-install` 的取舍。
 
 **最重要的发现**：改接口消息后，下游包的重编时间反而比改实现更短（1.14s vs 3.16s）——因为接口变更触发的是「重新生成 + 重新链接」，而实现变更触发的是「重新编译」。**这直接决定了 CI 里该怎么切缓存**。
+
+> **路线位置**：并行支线，不阻塞 02 → 04 主线。建议在 02 之后穿插，或遇到构建变慢、CI 缓存问题时再深入。做完仍回主线 04。
 
 ---
 
@@ -332,7 +334,7 @@ colcon test --packages-above robot_interfaces
 
 ## 九、下一步
 
-阶段 2 完成后进入阶段 3（Gazebo 仿真与 SIL 闭环），这是越疆/它石 JD 里的硬门槛：
+阶段 03 是并行支线，做完回到主线阶段 04（Gazebo 仿真与 SIL 闭环）：
 
 1. 差速车进 Gazebo 空世界
 2. 加激光雷达 + 相机传感器插件
@@ -346,5 +348,6 @@ colcon test --packages-above robot_interfaces
 
 - [[knowledge/embedded/robotics/01-环境搭建\|01-环境搭建]] — 环境基线
 - [[knowledge/embedded/robotics/02-节点通信与TF2\|02-节点通信与TF2]] — 节点与 URDF
+- [[knowledge/embedded/robotics/04-Gazebo仿真与SIL\|04-Gazebo仿真与SIL]] — 回到主线
 - [[knowledge/embedded/basics/02-编译链接装载与库\|编译、链接、装载与库]] — CMake 底层原理
 - [[knowledge/embedded/robotics/00-机器人入门路线\|00-机器人入门路线]] — 路线规划

@@ -1,13 +1,13 @@
 ---
-{"dg-publish":true,"permalink":"/knowledge/embedded/robotics/index/","title":"机器人实现 导航","tags":["导航","索引","机器人","ROS2"],"dg-note-properties":{"title":"机器人实现 导航","tags":["导航","索引","机器人","ROS2"]}}
+{"dg-publish":true,"permalink":"/knowledge/embedded/robotics/index/","title":"机器人实现 · 目录导航","tags":["导航","索引","机器人","ROS2","学习路线"],"dg-note-properties":{"title":"机器人实现 · 目录导航","tags":["导航","索引","机器人","ROS2","学习路线"]}}
 ---
 
 
 # 🤖 机器人实现 · 目录导航
 
-> 机器人方向的开发实践记录：环境搭建 → 节点通信 → colcon 构建 → 仿真与 SIL → 视觉 → 多架构交叉编译。
+> 机器人方向的开发实践记录。主线是移动机器人：环境搭建 → 节点通信 → 仿真/SIL → 感知 → 定位导航 → 真机；03 是并行支线，07 是可选分支。
 >
-> CI 与门禁见 [[knowledge/devops/practices/10-机器人CI门禁实战\|🔧 机器人 CI 门禁实战]]。
+> CI 与门禁见 [[knowledge/devops/practices/07-机器人CI门禁实战\|🔧 机器人 CI 门禁实战]]；ARM 部署延伸见 [[knowledge/devops/build/03-多架构交叉编译实战\|📦 多架构交叉编译]]。
 >
 > 路线规划见 [[knowledge/embedded/robotics/00-机器人入门路线\|📋 机器人入门路线]] ｜ 行业背景见 [[knowledge/devops/industry/02-机器人行业专题\|🏭 机器人行业专题]]
 
@@ -15,21 +15,40 @@
 
 ---
 
+## 🧭 主线与分支
+
+```
+主线（移动机器人）
+01 环境 → 02 通信与建模 → 04 仿真 → 05 感知 → 06 导航 → 08 真机
+
+并行支线
+03 构建体系（不阻塞主线，可穿插）
+
+可选分支
+07 机械臂与操作（做抓取再进，不是 06→08 的必经阶段）
+```
+
+> 进入 01 前先看 [[knowledge/embedded/robotics/01-环境搭建#前置能力提示\|前置能力提示]]：Linux / Python / C++ / Git / 调试五条不达标，先补再装 ROS 2。
+
+---
+
 ## 📊 目录概览
 
-> **编号规则**：00 是学习清单（总纲），01 起按学习路径顺序排。
+> **编号规则**：00 是总纲；01–08 是学习阶段，编号保持稳定。类型看第 2 列。
 
-| 编号 | 主题 | 文档 | 状态 |
-|:--:|:--|:--|:--|
-| **00** | 入门路线（知识地图） | [[knowledge/embedded/robotics/00-机器人入门路线\|00-机器人入门路线]] | ✅ |
-| **01** | 环境搭建（ROS 2 + GPU） | [[knowledge/embedded/robotics/01-环境搭建\|01-环境搭建]] | ✅ 完成 |
-| **02** | 节点通信与 TF2 | [[knowledge/embedded/robotics/02-节点通信与TF2\|02-节点通信与TF2]] | ✅ 完成 |
-| **03** | colcon 构建体系 | [[knowledge/embedded/robotics/03-colcon构建体系\|03-colcon构建体系]] | ✅ 完成 |
-| **04** | Gazebo 仿真与 SIL | [[knowledge/embedded/robotics/04-Gazebo仿真与SIL\|04-Gazebo仿真与SIL]] | ✅ 完成 |
-| **05** | 颜色检测与坐标变换 | [[knowledge/embedded/robotics/05-颜色检测与坐标变换\|05-颜色检测与坐标变换]] | 🟡 节选 |
-| **06** | 多架构交叉编译 | [[knowledge/embedded/robotics/06-多架构交叉编译\|06-多架构交叉编译]] | ✅ 完成 |
+| 编号 | 类型 | 主题 | 文档 | 状态 |
+|:--:|:--:|:--|:--|:--|
+| **00** | 总纲 | 入门路线（知识地图） | [[knowledge/embedded/robotics/00-机器人入门路线\|00-机器人入门路线]] | ✅ |
+| **01** | 主线 | 环境搭建（ROS 2 + GPU） | [[knowledge/embedded/robotics/01-环境搭建\|01-环境搭建]] | ✅ 完成 |
+| **02** | 主线 | 节点通信与 TF2 | [[knowledge/embedded/robotics/02-节点通信与TF2\|02-节点通信与TF2]] | ✅ 完成 |
+| **03** | 并行支线 | colcon 构建体系 | [[knowledge/embedded/robotics/03-colcon构建体系\|03-colcon构建体系]] | ✅ 完成 |
+| **04** | 主线 | Gazebo 仿真与 SIL | [[knowledge/embedded/robotics/04-Gazebo仿真与SIL\|04-Gazebo仿真与SIL]] | ✅ 完成 |
+| **05** | 主线 | 颜色检测与坐标变换 | [[knowledge/embedded/robotics/05-颜色检测与坐标变换\|05-颜色检测与坐标变换]] | 🟡 节选 |
+| **06** | 主线 | 定位与导航 | [[knowledge/embedded/robotics/06-定位与导航\|06-定位与导航]] | ⬜ 骨架（待实测） |
+| **07** | 可选分支 | 机械臂与操作 | [[knowledge/embedded/robotics/07-机械臂与操作\|07-机械臂与操作]] | ⬜ 骨架（待实测） |
+| **08** | 主线 | 真机迁移 | [[knowledge/embedded/robotics/08-真机迁移\|08-真机迁移]] | ⬜ 骨架（待实测） |
 
-> 待补：SLAM / Nav2 / MoveIt 的完整记录、HIL 真机（需硬件）
+> **03** 不阻塞主线，可以穿插；**07** 不是 06 与 08 之间的必经阶段。
 
 ---
 
@@ -37,13 +56,15 @@
 
 | 编号 | 文档 | 说明 |
 |:--:|:-----|:-----|
-| **00** | [[knowledge/embedded/robotics/00-机器人入门路线\|00-机器人入门路线]] | 学习策略 / 硬件定位 / 开发环境 / 数学基础 / 规划边界 / GPU / 项目选择 / 常见坑 / 资源；附执行进度表 |
+| **00** | [[knowledge/embedded/robotics/00-机器人入门路线\|00-机器人入门路线]] | 路线总览 / 主线与分支 / 最短路径 / 阶段验收 / 执行进度表；具体步骤下放各阶段文档 |
 | **01** | [[knowledge/embedded/robotics/01-环境搭建\|01-环境搭建]] | Humble + Gazebo Fortress 从零搭建；**国内源限速定位**、rosdep 三层换源、headless 仿真 + **附录：NVIDIA 驱动安装与传感器复活验证** |
 | **02** | [[knowledge/embedded/robotics/02-节点通信与TF2\|02-节点通信与TF2]] | talker/listener 双向通信 + 参数化 + launch + 差速车 URDF + TF2 树验证 |
 | **03** | [[knowledge/embedded/robotics/03-colcon构建体系\|03-colcon构建体系]] | **五个构建实验**：依赖 DAG、增量传播边界、`--packages-*` 语义、overlay、merge-install；含 CI 设计四原则 |
 | **04** | [[knowledge/embedded/robotics/04-Gazebo仿真与SIL\|04-Gazebo仿真与SIL]] | **SIL 门禁完整实现**：Gazebo + 桥接 + 闭环控制 + JSON 断言 + 退出码；含 headless Sensors 卡死定位全过程 |
-| **05** | [[knowledge/embedded/robotics/05-颜色检测与坐标变换\|05-颜色检测与坐标变换]] | **视觉链路最小集**：OpenCV 颜色检测实测、相机内参/畸变原理、像素→世界坐标（Y 误差 4mm） |
-| **06** | [[knowledge/embedded/robotics/06-多架构交叉编译\|06-多架构交叉编译]] | **x86 → aarch64**：arm64 sysroot 120MB / 93 包、5 大坑、QEMU 验证、13 个 ARM64 产物 |
+| **05** | [[knowledge/embedded/robotics/05-颜色检测与坐标变换\|05-颜色检测与坐标变换]] | **视觉链路最小集**：OpenCV 颜色检测实测、相机内参/畸变原理、像素→世界坐标（Y 误差 4mm，固定深度 + 平面假设） |
+| **06** | [[knowledge/embedded/robotics/06-定位与导航\|06-定位与导航]] | **主线第 6 阶段**：导航分层、SLAM Toolbox、AMCL、Nav2、TF/时钟检查、验收与排障顺序（待实测） |
+| **07** | [[knowledge/embedded/robotics/07-机械臂与操作\|07-机械臂与操作]] | **可选分支**：URDF/SRDF、MoveIt Setup Assistant、规划与碰撞避让、抓放递进、常见坑（待实测） |
+| **08** | [[knowledge/embedded/robotics/08-真机迁移\|08-真机迁移]] | **主线终点**：ros2_control 架构、hardware_interface 生命周期、标定、安全边界、部署方式（待实测） |
 
 ---
 
@@ -72,17 +93,20 @@
 | 仿真跑不起来但进程还在 | [[knowledge/embedded/robotics/04-Gazebo仿真与SIL\|04-Gazebo仿真与SIL]] §6.2 |
 | cv2 报 `_ARRAY_API not found` | [[knowledge/embedded/robotics/05-颜色检测与坐标变换\|05-颜色检测与坐标变换]] §4 坑1 |
 | TF 树缺 `base_link` | [[knowledge/embedded/robotics/05-颜色检测与坐标变换\|05-颜色检测与坐标变换]] §4 坑2 |
-| `apt install xxx:arm64` 报 not installable | [[knowledge/embedded/robotics/06-多架构交叉编译\|06-多架构交叉编译]] §3 |
-| 交叉编译 CMake 报缺 ament 包 | [[knowledge/embedded/robotics/06-多架构交叉编译\|06-多架构交叉编译]] §4 |
-| `ModuleNotFoundError: ament_package` | [[knowledge/embedded/robotics/06-多架构交叉编译\|06-多架构交叉编译]] §5 |
-| `No 'rosidl_typesupport_c' found` | [[knowledge/embedded/robotics/06-多架构交叉编译\|06-多架构交叉编译]] §6 |
-| 链接报找不到 libpython3.10.so | [[knowledge/embedded/robotics/06-多架构交叉编译\|06-多架构交叉编译]] §7 |
+| 导航原地打转 / 规划失败 | [[knowledge/embedded/robotics/06-定位与导航\|06-定位与导航]] §八 · §九 |
+| AMCL 不收敛 / 激光与地图错位 | [[knowledge/embedded/robotics/06-定位与导航\|06-定位与导航]] §五 · §九 |
+| MoveIt 规划失败 / IK 无解 | [[knowledge/embedded/robotics/07-机械臂与操作\|07-机械臂与操作]] §六 |
+| 规划成功但抓空 / 夹爪不动 | [[knowledge/embedded/robotics/07-机械臂与操作\|07-机械臂与操作]] §六 |
+| 真机控制器不激活 / 车不动 | [[knowledge/embedded/robotics/08-真机迁移\|08-真机迁移]] §九 |
+| 真车走不直 / 转角度不对 | [[knowledge/embedded/robotics/08-真机迁移\|08-真机迁移]] §4.5 · §九 |
+| arm64 包装不上 / sysroot 缺包 / typesupport 找不到 | [[knowledge/devops/build/03-多架构交叉编译实战\|多架构交叉编译]] §三 |
+| 交叉编译链接找不到 libpython3.10.so | 同上 §三 |
 
-### CI / 门禁侧（devops/practices/10）
+### CI / 门禁侧（devops/practices/07）
 
 | 症状 | 去哪查 |
 |:--|:--|
-| Docker 构建卡在 `exporting layers` | [[knowledge/devops/practices/10-机器人CI门禁实战\|10]] §2.1 坑1 |
+| Docker 构建卡在 `exporting layers` | [[knowledge/devops/practices/07-机器人CI门禁实战\|07]] §2.1 坑1 |
 | Dockerfile 卡在 `curl ros.key` | 同 §2.1 坑2 |
 | `docker pull` 任何镜像都卡住 | 同 §2.1 坑3 |
 | 容器里 colcon 找不到 ament_cmake | 同 §2.1 坑4 |
@@ -136,7 +160,7 @@
 2. **畸变校正在标定时就完成**：`camera_info` 里带 D 系数，直接套 `undistort` 比手算稳
 3. **opencv 与 numpy 版本强绑定**：`_ARRAY_API not found` 一般是 numpy 2.x + 老 cv2
 
-### 多架构层（06）
+### 多架构附录（附A）
 
 1. **交叉编译的难点在 sysroot，不在编译器**：装工具链 1 分钟，凑 sysroot 3 小时
 2. **`Architecture: all` 包没有 `:arm64` 变体**：Debian 多架构的硬限制，必须用 `apt-get download` 绕过
@@ -145,7 +169,7 @@
 5. **`AMENT_PREFIX_PATH` 决定 typesupport 能否被找到**
 6. **QEMU 能让 x86 跑 ARM 二进制**：验证产物正确性的最低成本方式
 
-### CI / 门禁层（devops/practices/10）
+### CI / 门禁层（devops/practices/07）
 
 1. **Docker 29 + buildkit 会假死**：长构建一律 `DOCKER_BUILDKIT=0`
 2. **镜像加速器不代理认证**：`auth.docker.io` 不通就彻底拉不动，只能自建 registry
@@ -163,7 +187,7 @@
 ## 💡 机器人 CI 门禁的独有点
 
 普通 CI 只查「编译过没过」，机器人 CI 还能查这些 —— **这是车载 CI 经验平移过来的最大价值**。
-实施细节见 [[knowledge/devops/practices/10-机器人CI门禁实战\|机器人 CI 门禁实战]]。
+实施细节见 [[knowledge/devops/practices/07-机器人CI门禁实战\|机器人 CI 门禁实战]]。
 
 | 门禁项 | 查什么 | 为什么重要 |
 |:--|:--|:--|
