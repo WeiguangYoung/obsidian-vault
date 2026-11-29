@@ -21,6 +21,7 @@
 | 03  | [[knowledge/embedded/basics/03-嵌入式C语言的自我修养\|嵌入式的四层硬功夫]] | `__attribute__` 九种用法、栈帧、内联汇编、中断与临界区       | 写出真正贴着硬件的 C，而不是「能在 PC 上跑的 C」    |
 | 04  | [[knowledge/embedded/basics/04-STM32入门教程\|STM32 入门教程]]  | 工程架构三栏图、系统结构（总线/时钟树/DMA）、GPIO 寄存器与驱动器     | 看懂标准库工程每个文件的作用，能手写 GPIO 配置      |
 | 05  | [[knowledge/embedded/basics/05-IAR编译器详解\|IAR 编译器详解]]    | 从 GCC 视角对照 IAR：编译器扩展、`.icf` 链接脚本、C-SPY 调试 | 遇到 IAR 工程能快速迁移，不被私有语法卡住         |
+| 06  | [[knowledge/embedded/basics/06-CMake实战教程\|CMake 实战教程]]       | target 模型与作用域、多目录组织、交叉编译工具链、静态分析 CI、主机侧单测、bin/hex 产物 | 给一块 MCU 从零搭出带 CI 门禁的 CMake 工程 |
 
 ---
 
@@ -36,6 +37,8 @@
 04 STM32 入门教程
      ↓（换一块真实芯片走一遍）
 05 IAR 编译器详解（按需）
+     ↓（写真实工程时查）
+06 CMake 实战教程
 ```
 
 > **01 和 02 必须按顺序**：先有「跑起来」的体感，再看编译链接的细节，否则会变成纯理论。

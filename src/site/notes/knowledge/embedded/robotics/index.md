@@ -5,8 +5,9 @@
 
 # 🤖 机器人实现 · 目录导航
 
-> 机器人方向的学习与实践记录：学习清单 → 环境搭建 → 节点通信 → colcon 构建 → 仿真与 SIL → 视觉 → 机器人 CI → 多架构 → 算法门禁 → 横向对照。
-> 目标是补齐「机器人 CI 构建 / 系统集成」岗位的能力缺口。
+> 机器人方向的开发实践记录：环境搭建 → 节点通信 → colcon 构建 → 仿真与 SIL → 视觉 → 多架构交叉编译。
+>
+> **CI 与门禁部分已独立成篇**，见 [[knowledge/devops/practices/10-机器人CI门禁实战\|🔧 机器人 CI 门禁实战]]（devops 实战组）。
 >
 > 路线规划见 [[knowledge/embedded/robotics/00-机器人入门路线\|📋 机器人入门路线]] ｜ 行业背景见 [[knowledge/devops/industry/02-机器人行业专题\|🏭 机器人行业专题]]
 
@@ -16,7 +17,8 @@
 
 ## 📊 目录概览
 
-> **编号规则**：00 是学习清单（总纲），01 起按学习路径顺序排，横向对照放最后。
+> **编号规则**：00 是学习清单（总纲），01 起按学习路径顺序排。
+> **只放开发侧能力**；CI / 门禁 / 流水线统一放 devops。
 
 | 编号 | 主题 | 文档 | 状态 |
 |:--:|:--|:--|:--|
@@ -26,9 +28,14 @@
 | **03** | colcon 构建体系 | [[knowledge/embedded/robotics/03-colcon构建体系\|03-colcon构建体系]] | ✅ 完成 |
 | **04** | Gazebo 仿真与 SIL | [[knowledge/embedded/robotics/04-Gazebo仿真与SIL\|04-Gazebo仿真与SIL]] | ✅ 完成 |
 | **05** | 颜色检测与坐标变换 | [[knowledge/embedded/robotics/05-颜色检测与坐标变换\|05-颜色检测与坐标变换]] | 🟡 节选 |
-| **06** | 机器人 CI 全链路 | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] | ✅ 完成 |
-| **07** | 多架构交叉编译 | [[knowledge/embedded/robotics/07-多架构交叉编译\|07-多架构交叉编译]] | ✅ 完成 |
-| **08** | 算法与模型门禁 | [[knowledge/embedded/robotics/08-算法与模型门禁\|08-算法与模型门禁]] | ✅ 完成 |
+| **06** | 多架构交叉编译 | [[knowledge/embedded/robotics/06-多架构交叉编译\|06-多架构交叉编译]] | ✅ 完成 |
+
+**已迁出**
+
+| 原编号 | 主题 | 现在位置 |
+|:--:|:--|:--|
+| ~~06~~ | 机器人 CI 全链路 | [[knowledge/devops/practices/10-机器人CI门禁实战\|devops/practices/10]] |
+| ~~08~~ | 算法与模型门禁 | 同上（已合并） |
 
 > 未做：**视觉的 SLAM/Nav2/MoveIt 部分**（岗位无关）、**HIL 真机**（需硬件）
 
@@ -44,13 +51,13 @@
 | **03** | [[knowledge/embedded/robotics/03-colcon构建体系\|03-colcon构建体系]] | **五个构建实验**：依赖 DAG、增量传播边界、`--packages-*` 语义、overlay、merge-install；含 CI 设计四原则 |
 | **04** | [[knowledge/embedded/robotics/04-Gazebo仿真与SIL\|04-Gazebo仿真与SIL]] | **SIL 门禁完整实现**：Gazebo + 桥接 + 闭环控制 + JSON 断言 + 退出码；含 headless Sensors 卡死定位全过程 |
 | **05** | [[knowledge/embedded/robotics/05-颜色检测与坐标变换\|05-颜色检测与坐标变换]] | **视觉链路最小集**：OpenCV 颜色检测实测、相机内参/畸变原理、像素→世界坐标（Y 误差 4mm） |
-| **06** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] | **镜像 + 流水线合一**：Docker 5 大坑 + Jenkins 11 个坑、构建 SUCCESS、9 阶段全跑通、SIL 误差 0.72% |
-| **07** | [[knowledge/embedded/robotics/07-多架构交叉编译\|07-多架构交叉编译]] | **x86 → aarch64**：arm64 sysroot 120MB / 93 包、5 大坑、QEMU 验证、13 个 ARM64 产物 |
-| **08** | [[knowledge/embedded/robotics/08-算法与模型门禁\|08-算法与模型门禁]] | **性能 6 项 + 精度 3 项**：ONNX 评测、真实 MNIST 基线 98.3%、阈值随样本量动态 |
+| **06** | [[knowledge/embedded/robotics/06-多架构交叉编译\|06-多架构交叉编译]] | **x86 → aarch64**：arm64 sysroot 120MB / 93 包、5 大坑、QEMU 验证、13 个 ARM64 产物 |
 
 ---
 
 ## 🔍 按症状找文档
+
+### 开发侧（本目录）
 
 | 症状 | 去哪查 |
 |:--|:--|
@@ -73,31 +80,31 @@
 | 仿真跑不起来但进程还在 | [[knowledge/embedded/robotics/04-Gazebo仿真与SIL\|04-Gazebo仿真与SIL]] §6.2 |
 | cv2 报 `_ARRAY_API not found` | [[knowledge/embedded/robotics/05-颜色检测与坐标变换\|05-颜色检测与坐标变换]] §4 坑1 |
 | TF 树缺 `base_link` | [[knowledge/embedded/robotics/05-颜色检测与坐标变换\|05-颜色检测与坐标变换]] §4 坑2 |
-| **Docker 构建卡在 exporting layers** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] §1 坑1 |
-| **Dockerfile 卡在 curl ros.key** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] §1 坑2 |
-| **docker pull 任何镜像都卡住** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] §1 坑3 |
-| **容器里 colcon 找不到 ament_cmake** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] §1 坑4 |
-| **容器里 Gazebo 没有传感器话题** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] §1 坑5 |
-| **Docker 磁盘占用暴涨** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] §5 |
-| **Jenkins agent 连不上 / UnsupportedClassVersion** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] §6 坑1-2 |
-| **systemd 用户服务 216/GROUP** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] §6 坑3 |
-| **Jenkins 里 `source: not found`** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] §6 坑5 |
-| **Groovy 报 `No such property`** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] §6 坑6 |
-| **standardPipeline 说缺 colcon/ros2** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] §6 坑7 |
-| **colcon test 报 install layout merged** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] §6 坑8 |
-| **CI 里报模型文件不存在** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] §6 坑9 |
-| **门禁全绿但构建 FAILURE** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] §6 坑10 |
-| **单类指标误判** | [[knowledge/embedded/robotics/06-机器人CI全链路\|06-机器人CI全链路]] §6 坑11 |
-| `apt install xxx:arm64` 报 not installable | [[knowledge/embedded/robotics/07-多架构交叉编译\|07-多架构交叉编译]] §3 |
-| 交叉编译 CMake 报缺 ament 包 | [[knowledge/embedded/robotics/07-多架构交叉编译\|07-多架构交叉编译]] §4 |
-| `ModuleNotFoundError: ament_package` | [[knowledge/embedded/robotics/07-多架构交叉编译\|07-多架构交叉编译]] §5 |
-| `No 'rosidl_typesupport_c' found` | [[knowledge/embedded/robotics/07-多架构交叉编译\|07-多架构交叉编译]] §6 |
-| 链接报找不到 libpython3.10.so | [[knowledge/embedded/robotics/07-多架构交叉编译\|07-多架构交叉编译]] §7 |
-| 模型换了性能崩了没人发现 | [[knowledge/embedded/robotics/08-算法与模型门禁\|08-算法与模型门禁]] §1 |
-| 模型评测数据不稳定 | [[knowledge/embedded/robotics/08-算法与模型门禁\|08-算法与模型门禁]] §8.1 |
-| 门禁假绿（exit code 取错） | [[knowledge/embedded/robotics/08-算法与模型门禁\|08-算法与模型门禁]] §8.2 |
-| 激光数据里全是 `.inf` | [[knowledge/embedded/robotics/08-算法与模型门禁\|08-算法与模型门禁]] §8.4 |
-| `LaserScan` 没有 `frame_id` 属性 | [[knowledge/embedded/robotics/08-算法与模型门禁\|08-算法与模型门禁]] §8.5 |
+| `apt install xxx:arm64` 报 not installable | [[knowledge/embedded/robotics/06-多架构交叉编译\|06-多架构交叉编译]] §3 |
+| 交叉编译 CMake 报缺 ament 包 | [[knowledge/embedded/robotics/06-多架构交叉编译\|06-多架构交叉编译]] §4 |
+| `ModuleNotFoundError: ament_package` | [[knowledge/embedded/robotics/06-多架构交叉编译\|06-多架构交叉编译]] §5 |
+| `No 'rosidl_typesupport_c' found` | [[knowledge/embedded/robotics/06-多架构交叉编译\|06-多架构交叉编译]] §6 |
+| 链接报找不到 libpython3.10.so | [[knowledge/embedded/robotics/06-多架构交叉编译\|06-多架构交叉编译]] §7 |
+
+### CI / 门禁侧（devops/practices/10）
+
+| 症状 | 去哪查 |
+|:--|:--|
+| Docker 构建卡在 `exporting layers` | [[knowledge/devops/practices/10-机器人CI门禁实战\|10]] §2.1 坑1 |
+| Dockerfile 卡在 `curl ros.key` | 同 §2.1 坑2 |
+| `docker pull` 任何镜像都卡住 | 同 §2.1 坑3 |
+| 容器里 colcon 找不到 ament_cmake | 同 §2.1 坑4 |
+| 容器里 Gazebo 没有传感器话题 | 同 §2.1 坑5 |
+| Jenkins agent `UnsupportedClassVersion` | 同 §10 坑1-2 |
+| systemd 用户服务 216/GROUP | 同 §10 坑3 |
+| Jenkins 里 `source: not found` | 同 §10 坑5 |
+| Groovy 报 `No such property` | 同 §10 坑6 |
+| `colcon test` 报 install layout merged | 同 §10 坑8 |
+| CI 里报模型文件不存在 | 同 §10 坑9 |
+| 门禁全绿但构建 FAILURE | 同 §10 坑10 |
+| 单类指标误判 / 门禁假绿 | 同 §7.6 · §10 坑11 |
+| 模型换了性能崩了没人发现 | 同 §7.1 |
+
 ---
 
 ## 🎯 已固化的关键认知
@@ -121,7 +128,7 @@
 1. **改接口 ≠ 改实现**：接口变更只触发下游重新链接（0.10s），实现变更才重编（2.74s）——**缓存要分两档设计**
 2. **`--packages-above` 是影响面工具**，比 `select` 和 `up-to` 值钱，对应车载的"部件粒度增量"
 3. **overlay 是开发期便利，部署期是风险**：CI 镜像只 source 一个工作区
-4. **CI 用 `--merge-install`**：短 AMENT_PREFIX_PATH + 更少镜像层
+4. **CI 用 `--merge-install`**：短 `AMENT_PREFIX_PATH` + 更少镜像层
 
 ### 仿真层（04）
 
@@ -137,37 +144,34 @@
 2. **畸变校正在标定时就完成**：`camera_info` 里带 D 系数，直接套 `undistort` 比手算稳
 3. **opencv 与 numpy 版本强绑定**：`_ARRAY_API not found` 一般是 numpy 2.x + 老 cv2
 
-### 容器层（06）
-
-1. **Docker 29 + buildkit 会假死**：长构建一律 `DOCKER_BUILDKIT=0`
-2. **镜像加速器不代理认证**：`auth.docker.io` 不通就彻底拉不动，只能自建 registry
-3. **ROS 密钥要从国内镜像拿**：USTC 可用，TUNA 的 ros.asc 是 404
-4. **容器里 colcon 找不到 ament**：`--entrypoint` 覆盖导致没 source
-5. **Ignition Transport 有分区隔离**：所有组件必须在同一容器内
-6. **Dockerfile 是唯一可信源**：不存 tar 包，避免版本漂移；只在搬机器时临时导出
-
-### 多架构层（07）
+### 多架构层（06）
 
 1. **交叉编译的难点在 sysroot，不在编译器**：装工具链 1 分钟，凑 sysroot 3 小时
 2. **`Architecture: all` 包没有 `:arm64` 变体**：Debian 多架构的硬限制，必须用 `apt-get download` 绕过
 3. **ROS 依赖链 93 个包**：不递归解析会一直缺东西
-4. **ament 假设本机能 import ament_package**：sysroot 的 Python 包要加 PYTHONPATH
+4. **ament 假设本机能 import ament_package**：sysroot 的 Python 包要加 `PYTHONPATH`
 5. **`AMENT_PREFIX_PATH` 决定 typesupport 能否被找到**
 6. **QEMU 能让 x86 跑 ARM 二进制**：验证产物正确性的最低成本方式
 
-### 算法层（08）
+### CI / 门禁层（devops/practices/10）
 
-1. **模型门禁的判据必须是相对基线**：绝对数值跨机器不可比
-2. **P95 比 mean 更重要**：机器人怕的是偶发卡顿，不是平均慢
-3. **签名检查是最后防线**：「更快更小」不代表「是同一个模型」
-4. **不预热会污染数据**：第一次推理慢 10 倍
-5. **门禁必须测失败路径**：不测阻断的阻断器等于没有
+1. **Docker 29 + buildkit 会假死**：长构建一律 `DOCKER_BUILDKIT=0`
+2. **镜像加速器不代理认证**：`auth.docker.io` 不通就彻底拉不动，只能自建 registry
+3. **ROS 密钥要从国内镜像拿**：USTC 可用，TUNA 的 `ros.asc` 是 404
+4. **容器里 colcon 找不到 ament**：`--entrypoint` 覆盖导致没 source
+5. **Ignition Transport 有分区隔离**：所有组件必须在同一容器内
+6. **Dockerfile 是唯一可信源**：不存 tar 包，避免版本漂移；只在搬机器时临时导出
+7. **模型门禁的判据必须是相对基线**：绝对数值跨机器不可比
+8. **P95 比 mean 更重要**：机器人怕的是偶发卡顿，不是平均慢
+9. **签名检查是最后防线**：「更快更小」不代表「是同一个模型」
+10. **门禁必须测失败路径**：不测阻断的阻断器等于没有
 
 ---
 
-## 💡 可以作为「机器人 CI 门禁」的独有点
+## 💡 机器人 CI 门禁的独有点
 
-普通 CI 只查「编译过没过」，机器人 CI 还能查这些——**这是车载 CI 经验平移过来的最大价值**：
+普通 CI 只查「编译过没过」，机器人 CI 还能查这些 —— **这是车载 CI 经验平移过来的最大价值**。
+实施细节见 [[knowledge/devops/practices/10-机器人CI门禁实战\|机器人 CI 门禁实战]]。
 
 | 门禁项 | 查什么 | 为什么重要 |
 |:--|:--|:--|
