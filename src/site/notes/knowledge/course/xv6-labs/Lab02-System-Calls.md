@@ -269,7 +269,7 @@ int sysinfo(struct sysinfo *);
 
 在写这个函数时，需要学会函数`copyout`的使用。
 
-<img src="/img/user/knowledge/course/xv6-labs/attachments/img202206241904353.png" alt="截屏2022-06-24 19.03.55" style="zoom:33%;" />
+<img src="attachments/img202206241904353.png" alt="截屏2022-06-24 19.03.55" style="zoom:33%;" />
 
 在阅读`filestat`函数如何使用`copyout`函数时，发现第三个参数发生了指针类型强制转化，其实这里只是为了和函数的参数类型不发生冲突。
 
@@ -313,7 +313,7 @@ uint64  getfreememory(){
 
 
 
-<img src="/img/user/knowledge/course/xv6-labs/attachments/img202206241912878.png" alt="截屏2022-06-24 19.12.46" style="zoom:33%;" />
+<img src="attachments/img202206241912878.png" alt="截屏2022-06-24 19.12.46" style="zoom:33%;" />
 
 需要注意一个`page`有4096字节。内存使用链表进行管理，只要遍历一遍链表即可。
 
