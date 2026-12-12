@@ -17,7 +17,7 @@
 | # | 文档 | 讲什么 | 读完能做什么 |
 |:--:|:--|:--|:--|
 | 01 | [[knowledge/embedded/automotive/01-CAN总线与UDS诊断刷写\|CAN 总线与 UDS 诊断刷写]] | ControlCAN vs zlgcan 两代库、兼容卡怎么用、ISO-TP 分片、UDS 刷写全时序 | 用 USB-CAN 盒子收发报文，能写出完整的刷写脚本 |
-| 02 | [[knowledge/embedded/automotive/02-ESP32C3做CAN与UDS对端节点\|ESP32-C3 做 CAN 与 UDS 对端节点]] | 用 TWAI 把 ESP32-C3 变成可编程 ECU，做 UDS 应答与故障注入 | 手上没有真实 ECU 时，自己造一个对端来测 |
+| 02 | [[knowledge/embedded/automotive/02-STM32F103做CAN与UDS对端节点\|STM32F103 做 CAN 与 UDS 对端节点]] | 用裸机 bxCAN 把 F103 变成可编程 ECU，做 UDS 应答与故障注入 | 手上没有真实 ECU 时，自己造一个对端来测 |
 
 ---
 
@@ -44,7 +44,7 @@
 | 传输层 | ISO-TP（ISO 15765-2）：SF / FF / CF / FC 四种帧 | 01 九、02 |
 | 应用层 | UDS（ISO 14229）：0x10 / 0x27 / 0x22 / 0x2E / 0x31 / 0x34 / 0x36 / 0x37 | 01 九 |
 | 工具 | ZLG 两代库（ControlCAN / zlgcan）、兼容卡、python-can | 01 二~四 |
-| 对端实现 | TWAI 驱动、UDS 服务层、故障注入 | 02 |
+| 对端实现 | 裸机 bxCAN 驱动、UDS 服务层、ISO-TP、故障注入 | 02 |
 
 ---
 
