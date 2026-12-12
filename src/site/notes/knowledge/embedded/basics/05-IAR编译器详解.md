@@ -11,7 +11,7 @@
 >
 > 全文用**对照表**组织 —— 每个 IAR 概念都配一个「GCC 里对应什么」，因为对 GCC 用户来说，映射比定义更好记。
 
-返回 [[首页\|🏠 首页]] · 相关：[[knowledge/embedded/basics/02-编译链接装载与库\|编译、链接、装载与库]] · [[knowledge/embedded/basics/03-嵌入式C语言的自我修养\|嵌入式的四层硬功夫]] · [[knowledge/embedded/basics/01-裸机编程指南\|裸机编程指南]]
+返回 [[首页\|🏠 首页]] · 相关：编译、链接、装载与库 · 嵌入式的四层硬功夫 · 裸机编程指南
 
 ---
 
@@ -500,7 +500,7 @@ IAR 的启动文件通常由 IDE 自动生成（`cstartup_M.s`），**不要用 
 
 它做的事情一样（配栈、清零 `.bss`、拷 `.data`、调 `main`），但语法是 IAR 汇编（不同伪指令）。
 
-> 这一层和第 [[knowledge/embedded/basics/04-STM32入门教程\|STM32 入门教程]] 里讲的 `startup_xx.s` + `__main` 是同一个位置，只是换了实现。
+> 这一层和第 STM32 入门教程 里讲的 `startup_xx.s` + `__main` 是同一个位置，只是换了实现。
 
 ### 10.5 验证
 
@@ -535,10 +535,10 @@ IAR 的启动文件通常由 IDE 自动生成（`cstartup_M.s`），**不要用 
 
 | 想深入 | 去看 |
 |:--|:--|
-| 编译 → 链接 → 装载完整链路 | [[knowledge/embedded/basics/02-编译链接装载与库\|编译、链接、装载与库]] |
-| 启动代码与 `__main` 做了什么 | [[knowledge/embedded/basics/04-STM32入门教程\|STM32 入门教程]] |
-| `__attribute__` 九种用法 | [[knowledge/embedded/basics/03-嵌入式C语言的自我修养\|嵌入式的四层硬功夫]] |
-| 裸机工程从零搭建 | [[knowledge/embedded/basics/01-裸机编程指南\|裸机编程指南]] |
+| 编译 → 链接 → 装载完整链路 | 编译、链接、装载与库 |
+| 启动代码与 `__main` 做了什么 | STM32 入门教程 |
+| `__attribute__` 九种用法 | 嵌入式的四层硬功夫 |
+| 裸机工程从零搭建 | 裸机编程指南 |
 | CI 里怎么用商业工具链 | 你的 `UDS_S32K144_Bootloader` 仓库 `docs/WINDOWS_BUILD_NOTES.md` |
 
 > ⚠️ **本文事实性说明**：产品定位、支持架构、调试器功能、探针支持等，来自 IAR 官网（2026-11 抓取）。

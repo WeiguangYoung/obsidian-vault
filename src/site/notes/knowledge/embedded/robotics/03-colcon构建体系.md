@@ -297,7 +297,7 @@ rosdep install --from-paths src --ignore-src -r -y
 # -y  自动确认
 ```
 
-> 注意 rosdep 的 `index-v4.yaml` 需要 `ROSDISTRO_INDEX_URL` 镜像，见 [[knowledge/embedded/robotics/01-环境搭建\|01-环境搭建]] §2.4。
+> 注意 rosdep 的 `index-v4.yaml` 需要 `ROSDISTRO_INDEX_URL` 镜像，配置方法见《环境搭建》一篇的 rosdep 换源小节。
 
 ---
 
@@ -346,8 +346,8 @@ colcon test --packages-above robot_interfaces
 
 ## 相关文档
 
-- [[knowledge/embedded/robotics/01-环境搭建\|01-环境搭建]] — 环境基线
-- [[knowledge/embedded/robotics/02-节点通信与TF2\|02-节点通信与TF2]] — 节点与 URDF
-- [[knowledge/embedded/robotics/04-Gazebo仿真与SIL\|04-Gazebo仿真与SIL]] — 回到主线
-- [[knowledge/embedded/basics/02-编译链接装载与库\|编译、链接、装载与库]] — CMake 底层原理
-- [[knowledge/embedded/robotics/00-机器人入门路线\|00-机器人入门路线]] — 路线规划
+- 《环境搭建》 — 环境基线
+- 《节点通信与 TF2》 — 节点与 URDF
+- 《Gazebo 仿真与 SIL》 — 回到主线
+- 编译、链接、装载与库 — CMake 底层原理
+- 《机器人入门路线》 — 路线规划

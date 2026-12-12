@@ -1689,8 +1689,8 @@ mdw 0x40006240 2            ;# 读回 0x00000000 0x00000000
 | 芯片手册 | RM0008（STM32F101/102/103/105/107 参考手册）第 14 章 bxCAN |
 | 位时序推导 | 本文第三章；`stm32f103/chip.h` 的 `CAN_BTR_500K` 注释 |
 | 驱动实现 | 仓库 `common/can.c`（`can_init` / `can_send` / `can_recv` / `can_recover`） |
-| F103 芯片规格 | [[knowledge/embedded/mcu/02-STM32F103芯片规格详解\|STM32F103C8T6 芯片规格详解]] |
-| F407 侧对照 | [[knowledge/embedded/mcu/03-STM32F407烧录与裸机实战\|STM32F407 烧录与裸机实战]] |
+| F103 芯片规格 | STM32F103C8T6 芯片规格详解 |
+| F407 侧对照 | STM32F407 烧录与裸机实战 |
 | 诊断协议 | ISO 14229-1（UDS）· ISO 15765-2（ISO-TP）· ISO 15765-4（CAN 诊断） |
-| 上位机侧 | [[knowledge/embedded/automotive/01-CAN总线与UDS诊断刷写\|CAN 总线与 UDS 诊断刷写]]（ZLG 两代库、刷写全时序） |
+| 上位机侧 | CAN 总线与 UDS 诊断刷写（ZLG 两代库、刷写全时序） |
 | 多点移植 | 仓库 `docs/multi-chip-porting.md`（F407 与 F103 的逐项差异） |
