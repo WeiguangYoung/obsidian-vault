@@ -11,7 +11,7 @@
 > 再到现在准备做掉电注入。
 >
 > 裸机外设（GPIO / USART / CAN / DMA / Timer / Flash 擦写 / HardFault）
-> 见 STM32F407 开发实战。
+> 见 STM32F407 实战记录。
 > 本文依赖那里已经练过的 Flash 擦写与 VTOR 基础。
 
 ---
